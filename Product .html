@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections</title>
+    <style>
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: gainsboro;
+    }
+    
+    .navbar {
+        background-color: #333;
+        padding: 10px 0;
+        text-align: center;
+    }
+    
+    .navbar a {
+        color: white;
+        padding: 14px 20px;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 28px;
+    }
+    
+    .navbar a:hover {
+        background-color: #555;
+        transition: 0.3s;
+    }
+    
+    footer {
+        text-align: center;
+        padding: 20px;
+        background-color: #333;
+        color: white;
+        margin-top: 20px;
+    }
+    
+    .product-details-container {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 40px;
+        background-color: white;
+        border-radius: 10px;
+        margin: 40px auto;
+        max-width: 1200px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .product-image img {
+        width: 400px;
+        height: 300px;
+        object-fit: contain;
+        border-radius: 10px;
+    }
+    
+    .product-info {
+        padding-left: 40px;
+        max-width: 600px;
+    }
+    
+    .product-info h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+    
+    .product-info p {
+        font-size: 16px;
+        line-height: 1.5;
+        margin-bottom: 20px;
+    }
+    
+    .product-info h4 {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+    
+    .product-info h3 {
+        font-size: 24px;
+        color: #333;
+        margin-bottom: 20px;
+    }
+    
+    .size-selection {
+        margin-bottom: 20px;
+    }
+    
+    .size-selection label {
+        font-size: 16px;
+        margin-right: 10px;
+    }
+    
+    .size-selection select {
+        padding: 5px 10px;
+        font-size: 16px;
+    }
+    
+    .product-buttons {
+        display: flex;
+        gap: 20px;
+    }
+    
+    .add-to-cart, .buy-now {
+        padding: 15px 30px;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+    
+    .add-to-cart {
+        background-color: #333;
+        color: white;
+    }
+    
+    .buy-now {
+        background-color: #ff3d00;
+        color: white;
+    }
+    
+    .add-to-cart:hover {
+        background-color: #555;
+    }
+    
+    .buy-now:hover {
+        background-color: #e63900;
+    }
+    
+    .product-thumbnails {
+        display: flex;
+        justify-content: flex-start;
+        gap: 10px;
+        margin-top: 20px;
+    }
+    
+    .product-thumbnails img {
+        width: 60px;
+        height: auto;
+        cursor: pointer;
+        border: 2px solid transparent;
+        border-radius: 5px;
+    }
+    
+    .product-thumbnails img:hover {
+        border: 2px solid #333;
+    }
+    @media (max-width: 768px) {
+        .navbar a {
+            font-size: 14px;
+            padding: 10px 15px;
+        }
+    
+        .product-details-container {
+            flex-direction: column;
+            padding: 20px;
+            max-width: 100%;
+        }
+    
+        .product-image img {
+            width: 100%;
+            height: auto;
+        }
+    
+        .product-info {
+            padding-left: 0;
+            margin-top: 20px;
+            text-align: center;
+        }
+    
+        .product-info h1 {
+            font-size: 24px;
+        }
+    
+        .product-info p {
+            font-size: 14px;
+        }
+    
+        .product-info h3, .product-info h4 {
+            font-size: 20px;
+        }
+    
+        .product-buttons {
+            flex-direction: column;
+            gap: 10px;
+        }
+    
+        .add-to-cart, .buy-now {
+            width: 100%;
+            padding: 12px;
+            font-size: 14px;
+        }
+    
+        .product-thumbnails {
+            justify-content: center;
+        }
+    
+        .product-thumbnails img {
+            width: 50px;
+        }
+    
+        .size-selection select {
+            width: 100%;
+            padding: 10px;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .navbar {
+            text-align: center;
+        }
+    
+        .navbar a {
+            display: block;
+            padding: 10px 0;
+        }
+    
+        .product-details-container {
+            padding: 10px;
+        }
+    
+        .product-info h1 {
+            font-size: 22px;
+        }
+    
+        .product-info p {
+            font-size: 13px;
+        }
+    
+        .product-info h3, .product-info h4 {
+            font-size: 18px;
+        }
+    
+        .add-to-cart, .buy-now {
+            font-size: 12px;
+        }
+    
+        .size-selection select {
+            padding: 8px;
+        }
+    
+        .product-thumbnails img {
+            width: 40px;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <div class="product-details-container">
+      
+        <div class="product-image">
+
+            <img id="mainImage" src="assets/pic 6.webp" alt="Product 1">
+
+            <div class="product-thumbnails">
+                <img src="assets/pic 6.webp" alt="Variant 1" onclick="changeImage('assets/pic 6.webp')">
+                <img src="assets/pic 7.webp" alt="Variant 2" onclick="changeImage('assets/pic 7.webp')">
+                 <img src="assets/pic 8.webp" alt="Variant 1" onclick="changeImage('assets/pic 8.webp')">
+                <img src="assets/pic 9.webp" alt="Variant 3" onclick="changeImage('assets/pic 9.webp')">
+                <img src="assets/pic 12.jpg" alt="Variant 4" onclick="changeImage('assets/pic 12.jpg')">
+                <img src="assets/pic 15.jpg" alt="Variant 4" onclick="changeImage('assets/pic 15.jpg')">
+               
+            </div>
+        </div>
+
+        
+        <div class="product-info">
+            <u><h1>Collections</h1></u>
+            <p>Craft your wardrobe of essentials with the finest fabrics of Clothes Collection.
+
+                Premium Fine Wash & Wear Fabric <br>
+                4.5 MTR Suit Width 54 That Includes Inlay Collection</p>
+
+            
+            <h4>Best Quality For Men's</h4>
+
+            <h3>Price: $49.99 </h3>
+
+            <div class="size-selection">
+                <label for="size">select size</label>
+                <select id="size" name="size">
+                    <option value="small">Small</option>
+                    <option value="medium">Medium</option>
+                    <option value="large">Large</option>
+                    <option value="extra large">Extra large</option>
+                </select>
+            </div>
+
+            <div class="product-buttons">
+                <button class="add-to-cart">Add to Cart</button>
+                <button class="buy-now"  onclick="alert('your order has been successfully done thanks!')">Buy Now</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&2026 Clothes Collection. All rights reserved <br><br>Contact details:"Get in touch:contact@collectionstore.com <br><br>Social media links:Follow me on instagram:[talha._____00] <br><br>"Designed by[Muhammad Talha]"<br><br>"Last updated:[19/1/26]"</p>
+    </footer>
+
+    <script>
+        function changeImage(src) {
+            document.getElementById('mainImage').src = src;
+        }
+    </script>
+</body>
+</html>
